@@ -30,7 +30,7 @@ module.exports = {
         'small',
         'h3',
         'bg-black',
-        'bg-20',
+        'bg-opacity-20',
         'float-end',
         'nav',
         'nav-pills',

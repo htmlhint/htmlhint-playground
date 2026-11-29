@@ -19,7 +19,7 @@ const defaultRuleSets = {
   'html-lang-require': true,
   'h1-require': true,
   'button-type-require': true,
-  'input-requires-label': true
+  'input-requires-label': true,
 };
 
 const ruleSets = { ...defaultRuleSets };
@@ -29,10 +29,10 @@ const conflictingRules = {
   'attr-value-double-quotes': 'attr-value-single-quotes',
   'attr-value-single-quotes': 'attr-value-double-quotes',
   'tag-self-close': 'empty-tag-not-self-closed',
-  'empty-tag-not-self-closed': 'tag-self-close'
+  'empty-tag-not-self-closed': 'tag-self-close',
 };
 
-// Set from JS because Astro's HTML compression collapses whitespace in markup
+// The sample HTML is kept in JS and passed straight to the editor
 const defaultCode = `<!doctype html>
 <html>
   <head>
@@ -126,12 +126,12 @@ async function initEditor() {
   // Modes and themes register themselves on the global ace, so load them after it
   await Promise.all([
     import('ace-builds/src-noconflict/mode-html'),
-    import('ace-builds/src-noconflict/theme-merbivore')
+    import('ace-builds/src-noconflict/theme-merbivore'),
   ]);
-  editor = ace.edit("editor");
+  editor = ace.edit('editor');
   editor.setShowPrintMargin(false);
-  editor.setTheme("ace/theme/merbivore");
-  editor.getSession().setMode("ace/mode/html");
+  editor.setTheme('ace/theme/merbivore');
+  editor.getSession().setMode('ace/mode/html');
   // HTMLHint provides the annotations; Ace's own HTML worker isn't bundled
   editor.getSession().setUseWorker(false);
   editor.setValue(defaultCode, -1);
@@ -144,16 +144,16 @@ async function initEditor() {
   // F8 / Shift-F8 match other editors and don't override Ace's cursor movement keys
   editor.commands.addCommand({
     name: 'previousHint',
-    bindKey: {win: 'Shift-F8', mac: 'Shift-F8'},
+    bindKey: { win: 'Shift-F8', mac: 'Shift-F8' },
     exec: showLastHint,
-    readOnly: true
+    readOnly: true,
   });
 
   editor.commands.addCommand({
     name: 'nextHint',
-    bindKey: {win: 'F8', mac: 'F8'},
+    bindKey: { win: 'F8', mac: 'F8' },
     exec: showNextHint,
-    readOnly: true
+    readOnly: true,
   });
 
   jShowLast.addEventListener('click', () => {
@@ -185,7 +185,7 @@ function updateHTMLHint() {
         column: message.col - 1,
         text: message.message,
         type: message.type,
-        raw: message.raw
+        raw: message.raw,
       });
     }
 
@@ -248,7 +248,7 @@ function downloadConfigFile() {
 function initOptions() {
   // Handle checkbox changes
   document.querySelectorAll('#options input[type=checkbox]').forEach((checkbox) => {
-    checkbox.addEventListener('change', function() {
+    checkbox.addEventListener('change', function () {
       const id = this.id;
       const ruleValue = this.checked;
 
@@ -283,7 +283,7 @@ function initOptions() {
 
   // Handle rule value select changes
   document.querySelectorAll('#options select[id$="_value"]').forEach((select) => {
-    select.addEventListener('change', function() {
+    select.addEventListener('change', function () {
       const id = this.id.replace(/_value$/, '');
       const checkbox = document.getElementById(id);
       if (!checkbox || !checkbox.checked) {
@@ -305,7 +305,8 @@ function initOptions() {
 function syncOptions() {
   document.querySelectorAll('#options input[type=checkbox]').forEach((checkbox) => {
     const id = checkbox.id;
-    const enabled = id in ruleSets;
+    // HTMLHint treats a rule set to false as disabled
+    const enabled = id in ruleSets && ruleSets[id] !== false;
     checkbox.checked = enabled;
 
     const valueElement = document.getElementById(`${id}_value`);

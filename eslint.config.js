@@ -51,17 +51,17 @@ const strictRules = {
   'prefer-spread': 'error',
   'prefer-template': 'error',
   radix: 'error',
-  yoda: 'error'
+  yoda: 'error',
 };
 
 export default [
   {
-    ignores: ['**/*.d.ts', '.astro/**', 'dist/**']
+    ignores: ['**/*.d.ts', '.astro/**', 'dist/**'],
   },
   {
     linterOptions: {
-      reportUnusedDisableDirectives: 'error'
-    }
+      reportUnusedDisableDirectives: 'error',
+    },
   },
   {
     ...js.configs.recommended,
@@ -71,13 +71,13 @@ export default [
       sourceType: 'module',
       globals: {
         ...globals.browser,
-        ...globals.node
-      }
+        ...globals.node,
+      },
     },
     rules: {
       ...js.configs.recommended.rules,
-      ...strictRules
-    }
+      ...strictRules,
+    },
   },
   {
     files: ['**/*.{ts,mts,cts}'],
@@ -88,11 +88,11 @@ export default [
       sourceType: 'module',
       globals: {
         ...globals.browser,
-        ...globals.node
-      }
+        ...globals.node,
+      },
     },
     plugins: {
-      '@typescript-eslint': tseslint
+      '@typescript-eslint': tseslint,
     },
     rules: {
       ...tseslint.configs.recommended.rules,
@@ -103,12 +103,12 @@ export default [
       'no-shadow': 'off',
       'no-use-before-define': 'off',
       '@typescript-eslint/no-shadow': 'error',
-      '@typescript-eslint/no-use-before-define': ['error', { functions: false }]
-    }
+      '@typescript-eslint/no-use-before-define': ['error', { functions: false }],
+    },
   },
   ...astro.configs.recommended,
   {
     files: ['**/*.astro', '**/*.astro/*.{js,ts}'],
-    rules: strictRules
-  }
+    rules: strictRules,
+  },
 ];
